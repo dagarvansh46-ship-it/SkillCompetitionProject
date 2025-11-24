@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Incredible India - Heritage, Hospitality & Tourism Skill Competition with interactive monument tours and skill demonstrations.">
+    <title>Incredible India - Heritage & Tourism Excellence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Dark theme variables */
+            --primary: #0b2545; /* deep navy */
+            --secondary: #071829; /* darker blue */
+            --accent: #ffb86b; /* warm accent */
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --text-dark: #e6eef8; /* primary text (light on dark) */
+            --text-light: #9aa8b5; /* muted text */
+            --bg-light: #071021; /* overall page background (dark) */
+            --bg-muted: #0b1624; /* slightly lighter panels */
+            --bg-surface: #0f1724; /* card / surface background */
+            --bg-white: #0f1724; /* kept for legacy references */
+            --shadow: 0 8px 24px rgba(0,0,0,0.7);
+            --shadow-lg: 0 15px 40px rgba(0,0,0,0.75);
+            --glass-border: rgba(255,255,255,0.04);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo h1 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo .tagline {
+            font-size: 13px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 8px 0;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+
+        .nav-links button:hover,
+        .nav-links button.active {
+            border-bottom-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 12px 32px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(243, 156, 18, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-muted);
+            color: var(--primary);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* ===== SECTIONS ===== */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h1 {
+            font-size: 42px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-light);
+        }
+
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ===== MONUMENT CARDS ===== */
+        .monument-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
+            margin-top: 40px;
+        }
+
+        .monument-card {
+            background: var(--bg-surface);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .monument-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .monument-card-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .monument-card-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.3) 100%);
+            pointer-events: none;
+        }
+
+        .monument-card-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 24px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            z-index: 5;
+            box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+        }
+
+        .monument-card-content {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .monument-card h3 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .monument-card-location {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .monument-card p {
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 16px;
+            flex: 1;
+            line-height: 1.6;
+        }
+
+        .monument-card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-light);
+            padding-top: 12px;
+            border-top: 1px solid var(--bg-light);
+            margin-bottom: 16px;
+        }
+
+        .monument-card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .monument-card-actions .btn {
+            flex: 1;
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+            backdrop-filter: blur(2px);
+        }
+
+        .modal[aria-hidden="false"] {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-panel {
+            background: var(--bg-surface);
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            padding: 40px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 24px;
+            top: 24px;
+            background: var(--bg-light);
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--accent);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 32px;
+            align-items: start;
+        }
+
+        .modal-header img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            max-height: 400px;
+            object-fit: cover;
+        }
+
+        .modal-header-content h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 16px;
+            font-weight: bold;
+        }
+
+        .modal-header-content p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .modal-stat {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--bg-light);
+        }
+
+        .modal-stat-label {
+            font-weight: 600;
+            color: var(--primary);
+            min-width: 120px;
+        }
+
+        .modal-stat-value {
+            color: var(--text-light);
+        }
+
+        .modal-section {
+            margin-top: 32px;
+        }
+
+        .modal-section h3 {
+            font-size: 22px;
+            color: var(--primary);
+            margin-bottom: 16px;
+            font-weight: bold;
+            border-left: 4px solid var(--accent);
+            padding-left: 12px;
+        }
+
+        .tour-steps {
+            display: grid;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .tour-step {
+            background: var(--bg-surface);
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            border: 1px solid rgba(255,184,107,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tour-step:hover {
+            background: rgba(255,184,107,0.1);
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .tour-step h4 {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .tour-step p {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        .tour-controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+
+        .tour-controls .btn {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        /* ===== UTILITIES ===== */
+        .sr-only {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 36px; }
+            .hero p { font-size: 18px; }
+            
+            .section-header h1 { font-size: 32px; }
+            
+            .nav-links { gap: 15px; }
+            .nav-toggle { display: block; }
+            
+            .monument-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-header {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-panel {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container" style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                <div class="logo">
+                    <h1>🇮🇳 Incredible India</h1>
+                    <p class="tagline">Heritage, Hospitality & Tourism Excellence</p>
+                </div>
+                <button class="nav-toggle" id="navToggle" aria-expanded="false">☰</button>
+                <ul class="nav-links" id="mainNav">
+                    <li><button class="nav-btn active" data-section="home">Home</button></li>
+                    <li><button class="nav-btn" data-section="monuments">Monuments</button></li>
+                    <li><button class="nav-btn" data-section="categories">Categories</button></li>
+                    <li><button class="nav-btn" data-section="about">About</button></li>
+                    <!-- Added Login button that opens the new login page -->
+                    <li><button class="nav-btn" id="loginBtn" onclick="window.location='login.html'">Login</button></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HOME SECTION -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>Experience India's Heritage & Hospitality</h2>
+                    <p>Explore magnificent monuments, world-class skills, and timeless traditions</p>
+                    <button class="btn btn-primary" onclick="showSection('monuments')">Explore Monuments</button>
+                </div>
+            </div>
+
+            <div class="container" style="padding: 60px 20px;">
+                <div style="text-align: center; margin-bottom: 60px;">
+                    <h2 style="font-size: 36px; color: var(--primary); margin-bottom: 30px;">Welcome to Incredible India</h2>
+                    <p style="font-size: 18px; color: var(--text-light); max-width: 800px; margin: 0 auto; line-height: 1.8;">
+                        A celebration of India's rich heritage, world-class hospitality standards, and tourism excellence. 
+                        Discover iconic monuments, engage in skill demonstrations, and explore the vibrant tapestry of Indian culture.
+                    </p>
+                </div>
+
+                <!-- Featured Monuments Grid -->
+                <h2 style="font-size: 32px; color: var(--primary); margin-bottom: 40px; text-align: center; font-weight: bold;">Featured Heritage Sites</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 60px;">
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease; cursor: pointer;" onclick="openMonumentModal('m1'); showSection('monuments')">
+                        <img src="https://plus.unsplash.com/premium_photo-1661885523029-fc960a2bb4f3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dGFqJTIwbWFoYWx8ZW58MHx8MHx8fDA%3D" alt="Taj Mahal" style="width: 100%; height: 200px; object-fit: cover; display: block;">
+                        <div style="padding: 20px;">
+                            <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">Taj Mahal</h3>
+                            <p style="color: var(--accent); font-weight: 600; font-size: 13px; margin-bottom: 10px;">Agra, Uttar Pradesh</p>
+                            <p style="color: var(--text-light); font-size: 14px; line-height: 1.6;">Monument to eternal love, UNESCO World Heritage Site</p>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease; cursor: pointer;" onclick="openMonumentModal('m2'); showSection('monuments')">
+                        <img src="https://images.unsplash.com/photo-1718528565888-18e2d9239b82?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YW1lciUyMGZvcnR8ZW58MHx8MHx8fDA%3D" alt="Amber Fort" style="width: 100%; height: 200px; object-fit: cover; display: block;">
+                        <div style="padding: 20px;">
+                            <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">Amber Fort</h3>
+                            <p style="color: var(--accent); font-weight: 600; font-size: 13px; margin-bottom: 10px;">Jaipur, Rajasthan</p>
+                            <p style="color: var(--text-light); font-size: 14px; line-height: 1.6;">Magnificent fortress with Sheesh Mahal</p>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease; cursor: pointer;" onclick="openMonumentModal('m4'); showSection('monuments')">
+                        <img src="https://plus.unsplash.com/premium_photo-1697730116501-72f5749dffce?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dmlqYXlhJTIwdml0aGFsYSUyMHRlbXBsZXxlbnwwfHwwfHx8MA%3D%3D" alt="Hampi" style="width: 100%; height: 200px; object-fit: cover; display: block;">
+                        <div style="padding: 20px;">
+                            <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">Hampi</h3>
+                            <p style="color: var(--accent); font-weight: 600; font-size: 13px; margin-bottom: 10px;">Karnataka</p>
+                            <p style="color: var(--text-light); font-size: 14px; line-height: 1.6;">UNESCO site with ancient temples</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; border-radius: 12px; padding: 40px; margin-bottom: 60px; text-align: center;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px;">
+                        <div>
+                            <h3 style="font-size: 42px; font-weight: bold; margin-bottom: 10px;">20</h3>
+                            <p style="font-size: 18px; opacity: 0.95;">Monument Experiences</p>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 42px; font-weight: bold; margin-bottom: 10px;">9</h3>
+                            <p style="font-size: 18px; opacity: 0.95;">Skill Categories</p>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 42px; font-weight: bold; margin-bottom: 10px;">∞</h3>
+                            <p style="font-size: 18px; opacity: 0.95;">Learning Opportunities</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div style="text-align: center;">
+                    <button class="btn btn-primary" style="padding: 16px 48px; font-size: 18px; margin-right: 16px;" onclick="showSection('monuments')">Explore All Monuments →</button>
+                    <button class="btn btn-secondary" style="padding: 16px 48px; font-size: 18px;" onclick="showSection('categories')">View Categories →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MONUMENTS SECTION -->
+        <section id="monuments" class="page-section">
+            <div class="container" style="padding: 60px 20px;">
+                <div class="section-header">
+                    <h1>🏛️ Iconic Monuments of India</h1>
+                    <p>Virtual tours and detailed information about India's most celebrated heritage sites</p>
+                </div>
+
+                <div class="monument-grid" id="monumentsGrid">
+                    <!-- Monument cards generated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES SECTION -->
+        <section id="categories" class="page-section">
+            <div class="container" style="padding: 60px 20px;">
+                <div class="section-header">
+                    <h1>🎯 Competition Categories</h1>
+                    <p>9 diverse skill categories across tourism and hospitality</p>
+                </div>
+
+                <!-- Categories Grid with Monument Images -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;">
+                    <!-- Travel & Tourism -->
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease;">
+                        <img src="https://images.unsplash.com/photo-1491555103944-7c647fd857e6?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8dHJhdmVsJTIwYW5kJTIwdG91cmlzbXxlbnwwfHwwfHx8MA%3D%3D" alt="Travel & Tourism" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                        <div style="padding: 24px;">
+                            <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">Travel & Tourism</h3>
+                            <p style="color: var(--text-light); font-size: 14px; margin-bottom: 16px; line-height: 1.6;">Expert destination knowledge, itinerary planning, and visitor engagement skills</p>
+                            <button class="btn btn-primary" style="width: 100%;">View Category</button>
+                        </div>
+                    </div>
+
+                    <!-- Food Production -->
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease;">
+                        <img src="https://plus.unsplash.com/premium_photo-1661962692059-55d5a4319814?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTd8fGZvb2QlMjBwcm9kdWN0aW9ufGVufDB8fDB8fHww" alt="Food Production" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                        <div style="padding: 24px;">
+                            <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">Food Production</h3>
+                            <p style="color: var(--text-light); font-size: 14px; margin-bottom: 16px; line-height: 1.6;">Traditional cuisine preparation and authentic hospitality dining excellence</p>
+                            <button class="btn btn-primary" style="width: 100%;">View Category</button>
+                        </div>
+                    </div>
+
+                    <!-- Apparel -->
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease;">
+                        <img src="https://plus.unsplash.com/premium_photo-1663013584567-23392ce22001?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YXBwYXJlbCUyMGFuZCUyMHByZXNlbnRhdGlvbnxlbnwwfHwwfHx8MA%3D%3D" alt="Apparel" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                        <div style="padding: 24px;">
+                            <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">Apparel & Presentation</h3>
+                            <p style="color: var(--text-light); font-size: 14px; margin-bottom: 16px; line-height: 1.6;">Professional dress, traditional attire styling, and cultural presentation skills</p>
+                            <button class="btn btn-primary" style="width: 100%;">View Category</button>
+                        </div>
+                    </div>
+
+                    <!-- Wellness -->
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease;">
+                        <img src="https://media.istockphoto.com/id/856952836/photo/spa-treatment-set.webp?a=1&b=1&s=612x612&w=0&k=20&c=dLDPtuf6sSsxXulnQ1dKbGteTIl_oYZ86cPUsjIrUF8=" alt="Wellness" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                        <div style="padding: 24px;">
+                            <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">Beauty & Wellness</h3>
+                            <p style="color: var(--text-light); font-size: 14px; margin-bottom: 16px; line-height: 1.6;">Ayurveda, spa services, and holistic wellness hospitality practices</p>
+                            <button class="btn btn-primary" style="width: 100%;">View Category</button>
+                        </div>
+                    </div>
+
+                    <!-- Retail -->
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease;">
+                        <img src="https://media.istockphoto.com/id/1343544184/photo/shot-of-a-young-woman-using-a-tablet-at-work-in-a-supermarket.webp?a=1&b=1&s=612x612&w=0&k=20&c=1dxY_VOXHCJZ0bezUrqZI5DdH3VcO4zoW7eYkihGH80=" alt="Retail" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                        <div style="padding: 24px;">
+                            <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">Retail & Commerce</h3>
+                            <p style="color: var(--text-light); font-size: 14px; margin-bottom: 16px; line-height: 1.6;">Traditional crafts, souvenirs, and customer engagement at heritage sites</p>
+                            <button class="btn btn-primary" style="width: 100%;">View Category</button>
+                        </div>
+                    </div>
+
+                    <!-- IT/ITeS -->
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease;">
+                        <img src="https://media.istockphoto.com/id/1332104709/photo/shot-of-a-young-male-engineer-using-his-laptop-in-a-server-room.webp?a=1&b=1&s=612x612&w=0&k=20&c=ael67uIpvqswCmf9HT8Svj88phoAHoXtOx9SH-ohL3s=" alt="IT Services" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                        <div style="padding: 24px;">
+                            <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">IT & Digital Services</h3>
+                            <p style="color: var(--text-light); font-size: 14px; margin-bottom: 16px; line-height: 1.6;">Tourism apps, booking systems, and digital heritage guides</p>
+                            <button class="btn btn-primary" style="width: 100%;">View Category</button>
+                        </div>
+                    </div>
+
+                    <!-- Electronics -->
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease;">
+                        <img src="https://images.unsplash.com/photo-1562408590-e32931084e23?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZWxlY3Ryb25pY3N8ZW58MHx8MHx8fDA%3D" alt="Electronics" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                        <div style="padding: 24px;">
+                            <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">Electronics & Audio Guides</h3>
+                            <p style="color: var(--text-light); font-size: 14px; margin-bottom: 16px; line-height: 1.6;">Audio guide equipment, electronic booking systems for tourism</p>
+                            <button class="btn btn-primary" style="width: 100%;">View Category</button>
+                        </div>
+                    </div>
+
+                    <!-- Automotive -->
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease;">
+                        <img src="https://media.istockphoto.com/id/1733213138/photo/ev-production-line-on-advanced-automated-smart-factory-high-performance-electric-car.webp?a=1&b=1&s=612x612&w=0&k=20&c=xXVp723-TmJLrOPz5N3AzhJeqHTNjht0YdZyiCJaGo4=" alt="Automotive" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                        <div style="padding: 24px;">
+                            <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">Automotive Services</h3>
+                            <p style="color: var(--text-light); font-size: 14px; margin-bottom: 16px; line-height: 1.6;">Heritage tour vehicles, maintenance, and transportation excellence</p>
+                            <button class="btn btn-primary" style="width: 100%;">View Category</button>
+                        </div>
+                    </div>
+
+                    <!-- Multi-Skill -->
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease;">
+                        <img src="https://media.istockphoto.com/id/1490859962/photo/power-soft-skills-multi-skills-responsibility-hr-human-resources-concept-personal-attribute.webp?a=1&b=1&s=612x612&w=0&k=20&c=NypVbnQPFKvAm1Qy6KCUz4LmMADceh7hA-cBHfMAF7Y=" alt="Multi-Skill" style="width: 100%; height: 180px; object-fit: cover; display: block;">
+                        <div style="padding: 24px;">
+                            <h3 style="font-size: 22px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">Multi-Skill Foundation</h3>
+                            <p style="color: var(--text-light); font-size: 14px; margin-bottom: 16px; line-height: 1.6;">Integrated skills across hospitality, language, and customer service</p>
+                            <button class="btn btn-primary" style="width: 100%;">View Category</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="page-section">
+            <div class="container" style="padding: 60px 20px;">
+                <div class="section-header">
+                    <h1>ℹ️ About This Initiative</h1>
+                    <p>Promoting excellence in tourism and hospitality across India</p>
+                </div>
+
+                <!-- About Content with Monument Images -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 60px;">
+                    <div>
+                        <h2 style="font-size: 32px; color: var(--primary); margin-bottom: 20px; font-weight: bold;">India's Heritage Conservation</h2>
+                        <p style="color: var(--text-light); font-size: 16px; line-height: 1.8; margin-bottom: 16px;">
+                            This initiative celebrates India's magnificent heritage sites and promotes hospitality excellence across the tourism sector. 
+                            With 20 UNESCO World Heritage Sites and countless monuments, India is one of the world's premier cultural destinations.
+                        </p>
+                        <p style="color: var(--text-light); font-size: 16px; line-height: 1.8;">
+                            Our competition recognizes and rewards excellence across 9 critical skill categories, fostering a culture of professional hospitality 
+                            and sustainable tourism practices that benefit both visitors and local communities.
+                        </p>
+                    </div>
+                    <img src="https://media.istockphoto.com/id/1442144672/photo/mid-adult-tourist-woman-exploring-one-of-the-largest-fort-meharangarh-fort-jodhpur.webp?a=1&b=1&s=612x612&w=0&k=20&c=2V64HC1hPwg19uVi15Si7xdFaBGdC2g6fhoDyN_xyTM=" alt="Heritage Site" style="width: 100%; border-radius: 12px; box-shadow: var(--shadow); object-fit: cover; height: 350px;">
+                </div>
+
+                <!-- Mission & Vision -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 60px;">
+                    <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; border-radius: 12px; padding: 40px;">
+                        <h3 style="font-size: 28px; margin-bottom: 20px; font-weight: bold;">🎯 Our Mission</h3>
+                        <p style="font-size: 16px; line-height: 1.8; opacity: 0.95;">
+                            To recognize and cultivate world-class hospitality professionals who combine heritage conservation awareness with modern service excellence, 
+                            making India the premier global destination for cultural tourism.
+                        </p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, var(--accent) 0%, #e67e22 100%); color: white; border-radius: 12px; padding: 40px;">
+                        <h3 style="font-size: 28px; margin-bottom: 20px; font-weight: bold;">🌟 Our Vision</h3>
+                        <p style="font-size: 16px; line-height: 1.8; opacity: 0.95;">
+                            A thriving ecosystem of skilled professionals dedicated to preserving India's heritage while delivering exceptional visitor experiences 
+                            across all nine competition categories.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Key Highlights -->
+                <div style="background: var(--bg-light); border-radius: 12px; padding: 40px; margin-bottom: 60px;">
+                    <h2 style="font-size: 28px; color: var(--primary); margin-bottom: 30px; text-align: center; font-weight: bold;">🏆 Key Highlights</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 48px; margin-bottom: 12px;">🏛️</div>
+                            <h4 style="font-size: 18px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">20 Monuments</h4>
+                            <p style="color: var(--text-light); font-size: 14px;">Virtual tours of India's iconic heritage sites</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 48px; margin-bottom: 12px;">🎯</div>
+                            <h4 style="font-size: 18px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">9 Categories</h4>
+                            <p style="color: var(--text-light); font-size: 14px;">Diverse hospitality skill competitions</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 48px; margin-bottom: 12px;">👥</div>
+                            <h4 style="font-size: 18px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">Expert Judges</h4>
+                            <p style="color: var(--text-light); font-size: 14px;">Industry professionals ensuring quality assessment</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 48px; margin-bottom: 12px;">🌍</div>
+                            <h4 style="font-size: 18px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">Global Standards</h4>
+                            <p style="color: var(--text-light); font-size: 14px;">International best practices in tourism</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monument Spotlight in About -->
+                <h2 style="font-size: 28px; color: var(--primary); margin-bottom: 30px; text-align: center; font-weight: bold;">🌟 Monument Spotlight</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow);">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Taj-Mahal.jpg" alt="Taj Mahal" style="width: 100%; height: 150px; object-fit: cover; display: block;">
+                        <div style="padding: 16px;">
+                            <h4 style="font-size: 16px; color: var(--primary); font-weight: bold; margin-bottom: 4px;">Taj Mahal</h4>
+                            <p style="font-size: 12px; color: var(--text-light);">Monument to eternal love</p>
+                        </div>
+                    </div>
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow);">
+                        <img src="https://images.unsplash.com/photo-1524309686920-ec0f7f2b1cc5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGFtZXIlMjBmb3J0fGVufDB8fDB8fHww" alt="Amber Fort" style="width: 100%; height: 150px; object-fit: cover; display: block;">
+                        <div style="padding: 16px;">
+                            <h4 style="font-size: 16px; color: var(--primary); font-weight: bold; margin-bottom: 4px;">Amber Fort</h4>
+                            <p style="font-size: 12px; color: var(--text-light);">Fortress with Sheesh Mahal</p>
+                        </div>
+                    </div>
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow);">
+                        <img src="https://images.unsplash.com/photo-1722934804353-0d9f6a55ab5e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aGFtcGl8ZW58MHx8MHx8fDA%3D" alt="Hampi" style="width: 100%; height: 150px; object-fit: cover; display: block;">
+                        <div style="padding: 16px;">
+                            <h4 style="font-size: 16px; color: var(--primary); font-weight: bold; margin-bottom: 4px;">Hampi</h4>
+                            <p style="font-size: 12px; color: var(--text-light);">Ancient temple complex</p>
+                        </div>
+                    </div>
+                    <div style="background: var(--bg-surface); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow);">
+                        <img src="https://images.unsplash.com/photo-1667197894840-00238887e15b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGxvdHVzJTIwdGVtcGxlfGVufDB8fDB8fHww" alt="Lotus Temple" style="width: 100%; height: 150px; object-fit: cover; display: block;">
+                        <div style="padding: 16px;">
+                            <h4 style="font-size: 16px; color: var(--primary); font-weight: bold; margin-bottom: 4px;">Lotus Temple</h4>
+                            <p style="font-size: 12px; color: var(--text-light);">Modern architectural marvel</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Monument Detail Modal -->
+    <div id="monumentModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-panel" role="document">
+            <button id="closeModal" class="modal-close" aria-label="Close">×</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p><strong>© 2025 Incredible India Skill Competition</strong></p>
+            <p>Heritage | Hospitality | Tourism Excellence</p>
+        </div>
+    </footer>
+
+    <script>
+        // Monument data (20 major Indian monuments)
+        const monumentsData = [
+            {
+                id: 'm1',
+                title: 'Taj Mahal',
+                location: 'Agra, Uttar Pradesh',
+                image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1400&q=80',
+                bestTime: 'October - March',
+                history: 'Built by Emperor Shah Jahan in memory of his beloved wife Mumtaz Mahal (1632-1653), this marble mausoleum is a UNESCO World Heritage Site and symbol of eternal love. Constructed over 22 years by 20,000 artisans, the Taj Mahal showcases exquisite Mughal architecture blending Persian, Islamic, and Indian design. Its white marble facade changes colors with the light, featuring intricate inlay work with semi-precious stones, while proportions follow mathematical harmony. The building perfects symmetry, magnificent dome, four minarets, and Charbagh garden layout exemplify Renaissance principles. Recognized as one of Seven Wonders of the World, it represents Mughal architectural pinnacle and remains Indias most visited monument.',
+                visitTime: '2-3 hours',
+                entryFee: '₹250 (Indian) / $15 (Foreigner)',
+                tourSteps: [
+                    { title: 'Main Gate & Forecourt', desc: 'Begin at the main gate, view reflective pools and the dome alignment.' },
+                    { title: 'Inner Mausoleum', desc: 'Explore the marble chamber with intricate inlay work and calligraphy.' },
+                    { title: 'Gardens & Riverside', desc: 'Stroll through Charbagh gardens with Yamuna river views.' }
+                ]
+            },
+            {
+                id: 'm2',
+                title: 'Amber Fort',
+                location: 'Jaipur, Rajasthan',
+                image: 'https://plus.unsplash.com/premium_photo-1697730293007-8e45c574b590?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YW1iZXIlMjBmb3J0JTIwamFpcHVyfGVufDB8fDB8fHww',
+                bestTime: 'October - March',
+                history: 'A magnificent fortress-palace built in the 16th century, featuring Hindu-Mughal architecture, ornate courtyards, and the famous Sheesh Mahal (Mirror Palace). Founded in 1592 by Raja Man Singh I, the fort served as the royal residence of Rajasthani rulers. Built atop a hilltop using cinnamon-colored sandstone, it commands strategic views of Jaipur. The Sheesh Mahal features thousands of small mirrors reflecting light creating a dazzling effect. The fort encompasses elaborate palaces with intricate marble screens (jali work), paintings, carvings, and courtyards. Its blend of Hindu and Muslim architectural styles represents medieval India cultural synthesis. The structure has 7 gates and multiple levels ascending the hillside, each revealing stunning vistas. Today, it remains one of Indias most photographed forts and symbol of Rajasthani grandeur.',
+                visitTime: '2-3 hours',
+                entryFee: '₹100 (Indian) / $6 (Foreigner)',
+                tourSteps: [
+                    { title: 'Grand Entrance & Stables', desc: 'View imposing gateways and ancient elephant stables.' },
+                    { title: 'Sheesh Mahal', desc: 'Marvel at intricate mirror work reflecting light in spectacular patterns.' },
+                    { title: 'Ramparts & Views', desc: 'Walk ramparts for panoramic Jaipur cityscape views.' }
+                ]
+            },
+            {
+                id: 'm3',
+                title: 'Qutub Minar',
+                location: 'Delhi',
+                image: 'https://media.istockphoto.com/id/898512438/photo/qutub-minar-in-delhi.webp?a=1&b=1&s=612x612&w=0&k=20&c=Me7i4_FrXRf2lPf-sEnKVGZBN_SGu69xoyGhuXDRWME=',
+                bestTime: 'November - February',
+                history: 'A 73-meter high minaret and UNESCO site dating to the 12th century, featuring intricate carvings and calligraphy bands depicting Indo-Islamic architectural excellence. Built by Qutub-ud-Din Aibak in 1193 after defeating the last Hindu kingdom, it commemorates Islamic rule onset in India. The minaret comprises five distinct stories, each narrower than previous, with alternating red and white marble bands. The Indo-Islamic architecture showcases intricate floral patterns, calligraphic Quran inscriptions, and geometric designs. The Qutub Minar complex includes the Iron Pillar (1600 years old, never rusted), Quwwat-ul-Islam Mosque, and several tombs. The minaret served decorative and practical purposes—its height allowed muezzin to call prayers across vast distances. Its construction marks the beginning of 200 years of Indo-Islamic architectural innovation in Delhi.',
+                visitTime: '1-2 hours',
+                entryFee: '₹30 (Indian) / $5 (Foreigner)',
+                tourSteps: [
+                    { title: 'Complex Overview', desc: 'View the layout including the Iron Pillar and ancient mosques.' },
+                    { title: 'Minaret Structure', desc: 'Examine decorative bands, inscriptions, and architectural details.' },
+                    { title: 'Archaeological Ruins', desc: 'Explore ancient ruins among manicured gardens.' }
+                ]
+            },
+            {
+                id: 'm4',
+                title: 'Hampi',
+                location: 'Karnataka',
+                image: 'https://plus.unsplash.com/premium_photo-1697730337612-8bd916249e30?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aGFtcGl8ZW58MHx8MHx8fDA%3D',
+                bestTime: 'October - February',
+                history: 'A UNESCO World Heritage Site preserving the capital of the Vijayanagara Empire (1336-1565), with vast temple complexes, carved chariots, and dramatic boulder landscapes. Once the richest city in the world, Hampi was the Vijayanagara Empire capital spanning five centuries. The site contains over 1,600 surviving monuments spread across 4,100 hectares, showcasing sophisticated medieval Hindu architecture. The iconic Vijaya Vittala Temple features a stone chariot, intricate pillars with musical properties, and extraordinary sculptures. Natural granite boulders create dramatic landscape interspersed with sacred temples, royal palaces, bazaars, and defensive structures. The ruins tell stories of sophisticated town planning, hydraulic systems, and artistic patronage. After Portuguese invasion in 1565, the city was abandoned, preserving it as a time capsule. The exceptional artistic merit and urban planning represent Deccan architectural peak achievement.',
+                visitTime: '4-6 hours',
+                entryFee: 'Free entry to most areas',
+                tourSteps: [
+                    { title: 'Virupaksha Temple', desc: 'Begin at this bustling active temple and marketplace.' },
+                    { title: 'Royal Enclosure', desc: 'Explore royal pavilions, audience halls, and structures.' },
+                    { title: 'Boulder Landscape', desc: 'Experience sunset over Tungabhadra River and iconic boulders.' }
+                ]
+            },
+            {
+                id: 'm5',
+                title: 'Konark Sun Temple',
+                location: 'Odisha',
+                image: 'https://images.unsplash.com/photo-1677211352662-30e7775c7ce8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8a29uYXJrJTIwc3VuJTIwdGVtcGxlfGVufDB8fDB8fHww',
+                bestTime: 'October - March',
+                history: 'A 13th-century UNESCO site renowned for its magnificent stone chariot design and exquisite carvings depicting daily life, mythology, and astronomy. Built by King Narasimhadeva I in 1255, the temple is dedicated to Surya (the Sun God). The entire structure is designed as a massive chariot with twelve carved wheels (each 3 meters in diameter) pulled by stone horses and bulls. The intricate carvings showcase dancing figures, amorous couples, celestial beings, and daily Odia life scenes with remarkable detail. The temple demonstrates advanced astronomical knowledge—the wheels serve as a calendar tracking seasonal changes. The sculpture gallery includes exquisite depictions of goddesses, musicians, and narrative reliefs from Hindu epics. Though partially ruined, the remaining structure reveals engineering prowess and artistic brilliance. Located on the coast, it embodies spiritual connection between sun, celestial bodies, and Hindu cosmology, representing Eastern Indian architectural excellence.',
+                visitTime: '1-2 hours',
+                entryFee: '₹50 (Indian) / $7 (Foreigner)',
+                tourSteps: [
+                    { title: 'Chariot Wheels & Sculpture', desc: 'Study detailed stone carvings and intricate wheel designs.' },
+                    { title: 'Temple Layout & Symbolism', desc: 'Learn about astronomical alignment and divine chariot symbolism.' },
+                    { title: 'Coastal Setting', desc: 'Enjoy views of the Bay of Bengal from the temple grounds.' }
+                ]
+            },
+            {
+                id: 'm6',
+                title: 'Meenakshi Temple',
+                location: 'Madurai, Tamil Nadu',
+                image: 'https://plus.unsplash.com/premium_photo-1697729444936-8c6a6f643312?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bWVlbmFrc2hpJTIwdGVtcGxlfGVufDB8fDB8fHww',
+                bestTime: 'October - March (Morning rituals)',
+                history: 'An ancient Dravidian temple complex famous for its colorful gopurams (towers), lively daily rituals, and as one of the oldest functioning temples in India. Dating back to at least the 6th century, the temple is dedicated to Meenakshi (avatar of Parvati) and her consort Sundareswara (Shiva). The temple complex spans 14 acres with four main gopurams intricately carved and painted in vibrant colors depicting divine figures and mythological scenes. The gopurams rise 156 feet, dominating Madurai skyline and visible from miles away. The temple unique architecture demonstrates advanced Dravidian design principles with intricate stone sculptures, painted pillars, and ornate chambers. Daily rituals and festivals create an electric atmosphere with flower offerings, music, and devotional fervor. The Meenakshi Tirukalyanam (annual wedding ceremony) attracts thousands of pilgrims. The sacred art forms, ancient manuscripts, and continuous worship spanning millennia make it one of South Indias most important religious and cultural centers.',
+                visitTime: '2-3 hours',
+                entryFee: 'Free (donations welcome)',
+                tourSteps: [
+                    { title: 'Gopuram Towers', desc: 'Admire multicolored gopurams covered with ornate sculptures.' },
+                    { title: 'Inner Sanctums & Rituals', desc: 'Observe sacred ceremonies and the inner sanctum areas.' },
+                    { title: 'Temple Bazaar', desc: 'Experience vibrant market around the temple premises.' }
+                ]
+            },
+            {
+                id: 'm7',
+                title: 'Red Fort',
+                location: 'Delhi',
+                image: 'https://images.unsplash.com/photo-1685790582503-1b2762d95407?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVkJTIwZm9ydHxlbnwwfHwwfHx8MA%3D%3D',
+                bestTime: 'October - March',
+                history: 'The primary residence of Mughal emperors for 200 years, known for massive red sandstone walls, Diwan-i-Aam, Diwan-i-Khas, and Jama Masjid. Constructed by Emperor Shah Jahan between 1638-1648, the fort represents Mughal power at its zenith. The massive red sandstone walls stretch 2.4 kilometers and rise 33 meters high, originally featuring beautiful gardens and water channels. The Diwan-i-Khas (Hall of Private Audience) once housed the Peacock Throne, one of history most valuable artifacts, inlaid with gems and pearls. The Diwan-i-Aam (Hall of Public Audience) allowed common people to petition the emperor. Exquisite palaces, mosques, gardens, and bazaars created a self-contained city. The fort witnessed centuries of Mughal history and was later captured by British forces, becoming a symbol of Indias independence struggle. Todays Indian flag hoisting ceremony on Independence Day occurs at Red Fort, making it a potent symbol of national sovereignty and heritage.',
+                visitTime: '2-3 hours',
+                entryFee: '₹30 (Indian) / $10 (Foreigner)',
+                tourSteps: [
+                    { title: 'Lahori Gate & Walls', desc: 'Appreciate fortress scale and imposing red sandstone construction.' },
+                    { title: 'Audience Halls', desc: 'Explore public and private halls with delicate embellishments.' },
+                    { title: 'Museums & Gardens', desc: 'Visit on-site collections and Mehrauli gardens.' }
+                ]
+            },
+            {
+                id: 'm8',
+                title: 'India Gate',
+                location: 'New Delhi',
+                image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW5kaWElMjBnYXRlfGVufDB8fDB8fHww',
+                bestTime: 'October - February (Evening visits)',
+                history: 'A war memorial dedicated to soldiers who died in World War I, designed in Indo-Gothic style and now a iconic symbol of New Delhi. Built between 1931-1936, the 42-meter high arch honors 90,000 Indian soldiers killed during WWI. Architect Edwin Lutyens designed this masterpiece blending Neo-Gothic and Indian architectural elements with symmetrical design principles. The red and buff sandstone construction creates a striking visual presence. Inscribed with soldiers names, it commemorates the sacrifice of the Indian Army. The Amar Jawan Jyoti (eternal flame memorial) was added below in 1972 after the 1971 Bangladesh War. The monument became a focal point for Indias independence movement and post-independence celebrations. Today, it stands as one of Asias highest war memorials and remains the most visited historical monument in Delhi. Its lawns host national events, military parades, and public gatherings, making it central to Indian national identity and remembrance.',
+                visitTime: '1 hour',
+                entryFee: 'Free',
+                tourSteps: [
+                    { title: 'Monument & Inscription', desc: 'View the 42-meter arch with war memorial inscriptions.' },
+                    { title: 'Amar Jawan Jyoti', desc: 'Observe the eternal flame honoring fallen soldiers.' },
+                    { title: 'Evening Lights & Lawns', desc: 'Experience illumination and ceremonial parade grounds.' }
+                ]
+            },
+            {
+                id: 'm9',
+                title: 'Lotus Temple',
+                location: 'New Delhi',
+                image: 'https://media.istockphoto.com/id/517364023/photo/lotus-temple.webp?a=1&b=1&s=612x612&w=0&k=20&c=54_Bypt4pJAKZmWrkEOcQXjCzfdCvpX3Wm9caew0Cwo=',
+                bestTime: 'October - March (Mornings peaceful)',
+                history: 'A stunning modern Bahai House of Worship shaped like a lotus flower, renowned for contemporary architecture, serene interiors, and contemplative ambiance. Completed in 1986, it was designed by Iranian-Canadian architect Fariburz Sahba. The structure comprises 27 white marble petals organized in nine clusters reflecting Bahai sacred number nine. The lotus flower symbolizes purity and enlightenment across multiple religions and cultures. The central prayer chamber features stunning geometric glass and marble work with natural light creating ethereal beauty. The temple welcomes visitors of all faiths for silent meditation and prayer, embodying the Bahai principle of unity in diversity. Surrounded by landscaped gardens, fountains, and pools, the tranquil environment provides respite from urban chaos. The innovative engineering uses prefabrication and precise mathematical calculations. Since opening, it has attracted over 100 million visitors, making it one of the most visited buildings globally. It represents modern spirituality and interfaith harmony in contemporary India.',
+                visitTime: '1-2 hours',
+                entryFee: 'Free',
+                tourSteps: [
+                    { title: 'Gardens & Lotus Form', desc: 'View landscaped gardens and the iconic lotus-petal structure.' },
+                    { title: 'Central Prayer Hall', desc: 'Enter the silent, light-filled central contemplation chamber.' },
+                    { title: 'Visitor Center', desc: 'Learn about Baháʼí faith and modern temple architecture.' }
+                ]
+            },
+            {
+                id: 'm10',
+                title: 'Hawa Mahal',
+                location: 'Jaipur, Rajasthan',
+                image: 'https://images.unsplash.com/photo-1695395550316-8995ae9d35ff?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aGF3YSUyMG1haGFsfGVufDB8fDB8fHww',
+                bestTime: 'October - March (Early morning light)',
+                history: 'The iconic pink honeycomb facade with 953 small windows designed to allow royal women to observe street life while remaining unseen, a masterpiece of privacy and design. Built in 1799 by Maharaja Sawai Pratap Singh, the five-story structure stands 50 meters high and is only one meter thick—hardly deeper than a single room. The intricate latticed windows (jali) create a distinctive honeycomb pattern visible from the main street. The unique architecture served a dual purpose: maintaining female seclusion (purdah) while enabling royal women to watch markets, festivals, and processions below unobserved. The semi-precious stones embedded in the pink stucco facade catch sunlight creating varying color hues throughout the day. Originally part of the royal palace complex, the Hawa Mahal represents 18th-century Rajasthani ingenuity in solving social and practical architectural challenges. The structure showcases aesthetic sophistication of princely courts. Painted bright pink during the royal visit of the Prince of Wales in 1876, it became Jaipur symbol and remains the most photographed monument in Rajasthan.',
+                visitTime: '45 minutes',
+                entryFee: '₹50 (Indian) / $6 (Foreigner)',
+                tourSteps: [
+                    { title: 'Exterior Photography', desc: 'Capture the famous honeycomb lattice facade in perfect light.' },
+                    { title: 'Interior Chambers', desc: 'Climb narrow passages to view interior courtyards and balconies.' },
+                    { title: 'City Views', desc: 'Enjoy panoramic views of old Jaipur city from upper levels.' }
+                ]
+            },
+            {
+                id: 'm11',
+                title: 'Fatehpur Sikri',
+                location: 'Agra, Uttar Pradesh',
+                image: 'https://images.unsplash.com/photo-1717761558642-32cbeccbee7e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZmF0ZWhwdXIlMjBzaWtyaXxlbnwwfHwwfHx8MA%3D%3D',
+                bestTime: 'October - March',
+                history: 'A UNESCO site and short-lived Mughal capital founded by Emperor Akbar, featuring well-preserved palaces, mosques, and courtyards blending Persian and Indian architecture. Built between 1571-1585, the city served as the capital for only 14 years before being abandoned. Akbar established it after seeking blessings from the Sufi saint Salim Chishti for an heir. The city showcases perfect planning with distinct zones for the palace, administrative buildings, residential areas, and religious structures. The Buland Darwaza (Gate of Magnificence) stands 54 meters high, commemorating Gujarats conquest. The Panch Mahal (five-story palace) features 176 columns with no walls, designed for royal leisure. The Jama Masjid ranks among Indias largest mosque courtyards. Precise architecture demonstrates Mughal sophistication in planning and execution. The city was likely abandoned due to water scarcity, yet abandonment preserved architectural integrity. Today, Fatehpur Sikri remains a time capsule of 16th-century Mughal urban planning and aesthetic vision, offering remarkable insights into imperial court life and architectural achievements.',
+                visitTime: '3-4 hours',
+                entryFee: '₹40 (Indian) / $12 (Foreigner)',
+                tourSteps: [
+                    { title: 'Buland Darwaza', desc: 'Begin at the monumental gateway symbolizing imperial power.' },
+                    { title: 'Jama Masjid & Palaces', desc: 'Explore mosque, royal apartments, and ornate courtyards.' },
+                    { title: 'Panch Mahal', desc: 'Visit the layered pavilion designed for royal leisure.' }
+                ]
+            },
+            {
+                id: 'm12',
+                title: 'Ajanta Caves',
+                location: 'Maharashtra',
+                image: 'https://plus.unsplash.com/premium_photo-1697729588019-20a1f5a325d1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YWphbnRhJTIwY2F2ZXN8ZW58MHx8MHx8fDA%3D',
+                bestTime: 'October - March (Dry season)',
+                history: 'Ancient Buddhist rock-cut caves (2nd century BCE - 480 CE) containing exquisite murals, sculptures, and monastic cells depicting Jataka tales and Buddhist theology. The Ajanta complex comprises 30 caves carved into a horseshoe-shaped gorge of the Waghora River. The caves showcase brilliant fresco paintings featuring narrative scenes of Buddha life, celestial beings, and daily life scenes with remarkable finesse. The pigments used in the murals have retained their vibrant colors through centuries, demonstrating ancient artisans exceptional skill. Cave 1 features an elaborate chaitya with pillars, while Cave 26 contains a monumental Buddha figure. The sculptural works show exquisite detailing and spiritual depth. The site represents the evolution of Buddhist art over four centuries, from simple rock-cut structures to elaborate decorated temples. Discovered in 1819, the caves remain outstanding examples of ancient Indian art and architecture. The murals represent narrative storytelling through art at its finest, depicting Buddhist philosophy and compassion.',
+                visitTime: '3-4 hours',
+                entryFee: '₹30 (Indian) / $10 (Foreigner)',
+                tourSteps: [
+                    { title: 'Cave 1 & Murals', desc: 'Study detailed mural panels and Buddhist iconography.' },
+                    { title: 'Cave 26 Chaitya', desc: 'Visit the largest cave with impressive sculptures and columns.' },
+                    { title: 'Museum & History', desc: 'Learn about conservation and artistic significance.' }
+                ]
+            },
+            {
+                id: 'm13',
+                title: 'Ellora Caves',
+                location: 'Maharashtra',
+                image: 'https://media.istockphoto.com/id/600687004/photo/kailas-temple-ellora.webp?a=1&b=1&s=612x612&w=0&k=20&c=tAV0-P0222uDAp1Mpr9rM6lFQDHcjxwV1D3ffIUFMY8=',
+                bestTime: 'October - March',
+                history: 'A monumental complex representing Buddhist, Hindu, and Jain faiths, featuring the remarkable Kailasa temple hewn from a single rock, a UNESCO World Heritage Site. Comprising 34 caves carved into volcanic rock over five centuries (6th-12th century CE), Ellora showcases the religious harmony of medieval India. Cave 16, the Kailasa Temple, is a marvel of engineering—carved from a single monolithic rock by removing 200,000 cubic meters of stone. The temple features elaborate carvings, free-standing structures, and depicts Hindu mythology including the descent of Ganga. Buddhist caves (1-12) contain monasteries and chaityas with refined sculptures. Jain caves (29-34) showcase intricate carvings and celestial beings. The complex demonstrates advanced stone-carving techniques and architectural planning spanning multiple religions and centuries. The variation in religious architecture reveals the inclusive nature of medieval Indian society. The Ellora Caves stand as a testament to artistic mastery, spiritual diversity, and engineering excellence of ancient India.',
+                visitTime: '4-5 hours',
+                entryFee: '₹30 (Indian) / $10 (Foreigner)',
+                tourSteps: [
+                    { title: 'Kailasa Temple', desc: 'Witness the extraordinary single-rock carved temple.' },
+                    { title: 'Monastery Caves', desc: 'Walk through monastic courtyards and vihara halls.' },
+                    { title: 'Rock Reliefs', desc: 'Study expansive reliefs narrating epic stories.' }
+                ]
+            },
+            {
+                id: 'm14',
+                title: 'Mysore Palace',
+                location: 'Karnataka',
+                image: 'https://plus.unsplash.com/premium_photo-1697730494992-7d5a0c46ea52?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bXlzb3JlJTIwcGFsYWNlfGVufDB8fDB8fHww',
+                bestTime: 'October during Dasara festival',
+                history: 'The opulent royal residence of the Wodeyar dynasty, celebrated for ornate interiors, intricate domes, and spectacular Dasara festival illuminations. The present palace was built in 1912, replacing the original structure destroyed by fire. Designed by British architect Henry Irwin and completed over 15 years, it represents Indo-Saracenic architecture blending Hindu, Mughal, and Gothic styles. The three-story palace spans 245 meters with 145 rooms featuring intricate carvings, inlaid floors, and painted ceilings. The Durbar Hall showcases ornate pillars and intricate details where the king once held court. The palace contains valuable artifacts, paintings, and sculptures accumulated by the Wodeyar family. The Dasara festival (Navratri) transforms the palace into a spectacle with over 100,000 light bulbs illuminating its structure. The annual Jamboo Savari (elephant procession) during Dasara remains a major cultural attraction. The palace represents the splendor of princely India and remains one of Indias most visited monuments.',
+                visitTime: '2-3 hours',
+                entryFee: '₹30 (Indian) / $7 (Foreigner)',
+                tourSteps: [
+                    { title: 'Durbar Hall', desc: 'View the ornate Durbar Hall with royal gallery and artifacts.' },
+                    { title: 'Royal Chambers', desc: 'Explore private chambers with decorative ceilings.' },
+                    { title: 'Dasara Lighting', desc: 'Experience spectacular evening illuminations during festival season.' }
+                ]
+            },
+            {
+                id: 'm15',
+                title: 'Golconda Fort',
+                location: 'Hyderabad, Telangana',
+                image: 'https://images.unsplash.com/photo-1655700419452-19b6ff0e91b3?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Z29sY29uZGElMjBmb3J0fGVufDB8fDB8fHww',
+                bestTime: 'October - February (Evening light ideal)',
+                history: 'A medieval fortress known for acoustic gates, advanced water systems, and historic diamond trade, with stunning views over Hyderabad city. Built in the 12th century and fortified in the 16th century by the Bahmani Sultanate, Golconda Fort served as the capital of the Qutb Shahi dynasty. The fort is renowned for its ingenious acoustic design—whispers spoken at the Bala Hissar (highest tower) are clearly heard at the Fateh Darwaza (Victory Gate) 1 km away. The fortress housed advanced hydraulic systems and aqueducts that supplied water to various levels. Golconda was the world center of diamond trade during the Mughal era, producing some of the most famous diamonds including the Hope Diamond and Koh-i-Noor. The fort comprises eight gates and contains palaces, mosques, temples, and barracks showcasing multicultural architecture. The evening light and sound show presents the forts dramatic history. The fort represents medieval engineering excellence and was virtually unconquerable until conquered by the Mughals.',
+                visitTime: '2-3 hours',
+                entryFee: '₹50 (Indian) / $7 (Foreigner)',
+                tourSteps: [
+                    { title: 'Acoustic Gates', desc: 'Test the amazing acoustics that transmitted signals across the fort.' },
+                    { title: 'Royal Pavilions', desc: 'Visit royal halls and summit for panoramic city views.' },
+                    { title: 'History & Trade', desc: 'Learn about fort\'s role in diamond trade and regional commerce.' }
+                ]
+            },
+            {
+                id: 'm16',
+                title: 'Sanchi Stupa',
+                location: 'Madhya Pradesh',
+                image: 'https://media.istockphoto.com/id/1343698809/photo/sanchi-is-a-buddhist-complex-famous-for-its-great-stupa-on-a-hilltop-at-sanchi-town-in-raisen.webp?a=1&b=1&s=612x612&w=0&k=20&c=2ZWsghtFIYfwQ4Q9-DN-pdOPbO0ZfzEmitY5QsTzLak=',
+                bestTime: 'October - March',
+                history: 'One of the oldest stone structures in India, containing Buddhist relics, with renowned carved gateways (toranas) and pilgrimage importance dating to 3rd century BCE. The Great Stupa at Sanchi was originally built during the reign of Emperor Ashoka and later enlarged. The hemispherical structure symbolizes the Buddha attaining Nirvana. The four elaborate toranas (gateways) feature exquisite carvings depicting scenes from the Buddha life and Jataka tales with remarkable artistic detail. The carvings showcase women, devotees, elephants, horses, and narrative friezes demonstrating rich sculptural traditions. The site served as a major Buddhist pilgrimage center for centuries. Besides the main stupa, the complex contains several smaller stupas, temples, and monastic remains. Sanchi represents the evolution of Buddhist art and architecture from early stone structures to elaborate sculptural programs. The site provides invaluable insights into ancient Indian craftsmanship, religious beliefs, and artistic expression. It remains one of the finest examples of early Buddhist architecture.',
+                visitTime: '2-3 hours',
+                entryFee: '₹25 (Indian) / $5 (Foreigner)',
+                tourSteps: [
+                    { title: 'Great Stupa', desc: 'Circumambulate the central relic mound and meditate.' },
+                    { title: 'Toranas', desc: 'Study intricate carved gateways with narrative reliefs.' },
+                    { title: 'Monastery Ruins', desc: 'Visit nearby monastery ruins and museum artifacts.' }
+                ]
+            },
+            {
+                id: 'm17',
+                title: 'Khajuraho',
+                location: 'Madhya Pradesh',
+                image: 'https://media.istockphoto.com/id/1195731546/photo/khajuraho-temple-madhya-pradesh-india.webp?a=1&b=1&s=612x612&w=0&k=20&c=VcFP2aG_S84H0US0PBram5ehDSA49KpvIauzp-i6BfM=',
+                bestTime: 'October - February',
+                history: 'A group of 22 medieval Hindu and Jain temples famed for intricate erotic and everyday-life sculptures, representing peak architectural and sculptural achievements. Built between 10th-11th centuries by the Chandela dynasty, the temples showcase remarkable architectural sophistication and sculptural mastery. The temples are organized into three groups (Western, Eastern, and Southern) with the Western Group being the most elaborate. The Kandariya Mahadeva Temple, the largest, features a 30-meter high tower (sikhara) with intricate stone carvings covering every surface. The temples contain approximately 1,000 sculpted figures depicting various aspects of life including erotic scenes (maithuna), celestial beings, musicians, dancers, and narrative reliefs. The sculptural program represents the philosophy that all aspects of human experience are sacred. The temples display advanced engineering and innovative architectural solutions. Originally 85 temples existed; 22 survive today. Khajuraho represents the cultural flowering of medieval India and remains a UNESCO World Heritage Site showcasing the heights of Indian artistic and architectural achievement.',
+                visitTime: '3-4 hours',
+                entryFee: '₹40 (Indian) / $10 (Foreigner)',
+                tourSteps: [
+                    { title: 'Western Group Temples', desc: 'Start with Kandariya Mahadeva and main temple complex.' },
+                    { title: 'Sculpture Trail', desc: 'Walk grounds viewing sculptural programs depicting myth and life.' },
+                    { title: 'Light & Sound Show', desc: 'Attend evening narrative show providing historical context.' }
+                ]
+            },
+            {
+                id: 'm18',
+                title: 'Elephanta Caves',
+                location: 'Mumbai, Maharashtra',
+                image: 'https://media.istockphoto.com/id/157567820/photo/cave-16-the-kailasa-temple-in-ellora-india.webp?a=1&b=1&s=612x612&w=0&k=20&c=VDisIehv3lgRbCyr_MLLejvUcHDBQeGIbaRIOqsSc7U=',
+                bestTime: 'October - March (Ferry reliable)',
+                history: 'Rock-cut Hindu temples on Gharapuri Island featuring monumental Shiva sculptures, including a remarkable three-headed Trimurti carving. The caves date back to the 5th-6th centuries CE and showcase mature Gupta and post-Gupta period sculpture. The main cave temple features a large columned hall with elaborate rock-cut architecture. The iconic 7-meter high Trimurti (three-faced Shiva) sculpture represents Shiva in three aspects: creation, preservation, and destruction. The carving demonstrates extraordinary technical skill and artistic mastery with elegant proportions and expressive features. The cave complex contains multiple shrines, pillared halls, and sculpture galleries depicting Shiva mythology and Hindu cosmology. The intricate stone carvings narrate stories from Hindu epics and showcase the sophistication of medieval Indian stone carving. Originally called Gharapuri Island, the name Elephanta derives from a Portuguese corruption after they found an elephant sculpture. The site provides insights into Hindu temple architecture and sculptural traditions during the medieval period and represents a pinnacle of Indian artistic achievement.',
+                visitTime: '3-4 hours (incl. ferry)',
+                entryFee: '₹30 (Indian) / $8 (Foreigner) + ferry',
+                tourSteps: [
+                    { title: 'Ferry Approach', desc: 'Enjoy coastal views during ferry ride to the island.' },
+                    { title: 'Main Cave Trimurti', desc: 'Marvel at massive three-faced Shiva sculpture.' },
+                    { title: 'Island Walks', desc: 'Stroll island paths for scenic vistas and viewpoints.' }
+                ]
+            },
+            {
+                id: 'm19',
+                title: 'Victoria Memorial',
+                location: 'Kolkata, West Bengal',
+                image: 'https://images.unsplash.com/photo-1651651166379-06540f274707?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dmljdG9yaWElMjBtZW1vcmlhbHxlbnwwfHwwfHx8MA%3D%3D',
+                bestTime: 'October - February (Garden visits)',
+                history: 'A grand marble memorial built 1906-1921, dedicated to Queen Victoria, now a museum housing colonial-era artifacts and Bengal modern history. The Victoria Memorial represents a monumental confluence of British and Indian architectural aesthetics during the Raj era. The white-domed structure combines elements of English Palladian, Mughal, and Bengal Renaissance architecture. Designed by British architect Sir Aston Webb and completed after his death by colleagues, the memorial cost Rs. 95 lakhs (extremely expensive for the time). The main building features a dome 73 meters high and is surrounded by 64 acres of meticulously landscaped gardens. The memorial houses an art gallery with paintings depicting British rule, sculptures, and historical artifacts. The interior features marble staircases, stained glass windows, and ornate decorative elements. The memorial became a museum in 1967 and now tells the story of Bengal and India under British rule. Despite its colonial origins, the Victoria Memorial has become an iconic symbol of Kolkata and represents a significant historical and architectural landmark reflecting Indias complex post-colonial heritage.',
+                visitTime: '2-3 hours',
+                entryFee: '₹30 (Indian) / $10 (Foreigner)',
+                tourSteps: [
+                    { title: 'Marble Exterior & Gardens', desc: 'Enjoy sweeping gardens and elegant marble architecture.' },
+                    { title: 'Museum Galleries', desc: 'Explore period rooms and historical collections.' },
+                    { title: 'Evening Fountains', desc: 'Attend fountain displays and light shows in season.' }
+                ]
+            },
+            {
+                id: 'm20',
+                title: 'Charminar',
+                location: 'Hyderabad, Telangana',
+                image: 'https://media.istockphoto.com/id/502161753/photo/the-charminar-in-hiderabad-india.webp?a=1&b=1&s=612x612&w=0&k=20&c=T4ZMIZBSKU9Acs3EmnItxqShsbekEm4d7mk187O97OI=',
+                bestTime: 'October - March (Evening markets)',
+                history: 'An iconic 16th-century mosque and monument with four grand arches and minarets, set within bustling Laad Bazaar, blending religious and commercial urban life.',
+                visitTime: '2-3 hours',
+                entryFee: 'Free (₹100 for tower climbing)',
+                tourSteps: [
+                    { title: 'Laad Bazaar & Gates', desc: 'Explore surrounding craft bazaar and traditional crafts.' },
+                    { title: 'Upper Gallery & Minarets', desc: 'Climb to upper levels for close minaret views and cityscape.' },
+                    { title: 'Urban Life & Culture', desc: 'Experience blend of religion, commerce, and daily city life.' }
+                ]
+            }
+        ];
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(sectionId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            const activeBtn = document.querySelector(`[data-section="${sectionId}"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navigation button listeners
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                showSection(this.getAttribute('data-section'));
+            });
+        });
+
+        // Render monuments
+        function renderMonuments() {
+            const grid = document.getElementById('monumentsGrid');
+            grid.innerHTML = monumentsData.map(m => `
+                <div class="monument-card" onclick="openMonumentModal('${m.id}')">
+                    <div style="position: relative;">
+                        <img src="${m.image}" alt="${m.title}" class="monument-card-image" loading="lazy">
+                        <div class="monument-card-badge">UNESCO Heritage</div>
+                    </div>
+                    <div class="monument-card-content">
+                        <div class="monument-card-location">${m.location}</div>
+                        <h3>${m.title}</h3>
+                        <p>${m.history.substring(0, 100)}...</p>
+                        <div class="monument-card-meta">
+                            <span>⏱️ ${m.visitTime}</span>
+                            <span>💰 ${m.entryFee}</span>
+                        </div>
+                        <div class="monument-card-actions">
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); openMonumentModal('${m.id}')">Virtual Tour</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Modal
+        function openMonumentModal(id) {
+            const monument = monumentsData.find(m => m.id === id);
+            if (!monument) return;
+
+            const modal = document.getElementById('monumentModal');
+            const content = document.getElementById('modalContent');
+
+            // Helper: estimate minutes per step from visitTime
+            function estimateMinutesPerStep(visitTimeStr, stepsCount) {
+                if (!visitTimeStr || !stepsCount) return 15; // default
+                const s = visitTimeStr.toLowerCase();
+                const numMatch = s.match(/(\d+)(?:-(\d+))?/);
+                let minutes = 15;
+                if (numMatch) {
+                    const base = parseInt(numMatch[1], 10);
+                    // if string mentions hour(s), treat as hours
+                    if (s.includes('hour') || s.includes('hr')) {
+                        minutes = Math.max(10, Math.round((base * 60) / stepsCount));
+                    } else if (s.includes('min')) {
+                        minutes = Math.max(5, Math.round(base / stepsCount));
+                    } else {
+                        // ambiguous number: assume hours
+                        minutes = Math.max(10, Math.round((base * 60) / stepsCount));
+                    }
+                } else if (s.includes('half') && s.includes('hour')) {
+                    minutes = Math.max(10, Math.round((30) / stepsCount));
+                }
+                return minutes;
+            }
+
+            const stepsCount = (monument.tourSteps && monument.tourSteps.length) || 0;
+            const perStepMin = estimateMinutesPerStep(monument.visitTime || '', stepsCount || 1);
+
+            // Build detailed steps HTML
+            const stepsHtml = (monument.tourSteps || []).map((step, i) => {
+                const est = perStepMin;
+                const lookFor = step.desc + ' Observe architectural details, materials, inscriptions, ornamentation, viewpoints, and craftsmanship.';
+                const photoTip = `Photography tip: ${monument.bestTime || 'Visit in good daylight'} for the best light; use wide-angle for full-form shots and a zoom for details.`;
+                const accessNote = 'Accessibility: may include steps, uneven surfaces, and narrow passages. Check site access / contact onsite staff for wheelchair assistance.';
+                const amenities = 'Nearby: ticket counter, restrooms, guide kiosks, local vendors.';
+                const mapsQuery = encodeURIComponent(monument.title + ' ' + (monument.location || ''));
+                return `
+                    <div class="tour-step">
+                        <h4>Step ${i + 1}: ${step.title}</h4>
+                        <p>${step.desc}</p>
+                        <div style="margin-top:8px; font-size:13px; color:var(--accent); background:rgba(255,184,107,0.08); padding:10px; border-radius:6px; border-left:3px solid var(--accent);">
+                            <strong>⏱️ Estimated Duration:</strong> <span style="color:var(--text-dark);">${est} min</span> · 
+                            <strong style="margin-left:8px; color:var(--accent);">👁️ What to look for:</strong> <span style="color:var(--text-light);">${lookFor}</span>
+                        </div>
+                        <div style="margin-top:12px; display:flex; gap:12px; flex-wrap:wrap;">
+                            <span style="background:rgba(255,184,107,0.12); padding:10px; border-radius:6px; font-size:12px; color:var(--text-dark); border:1px solid rgba(255,184,107,0.3);">📷 ${photoTip}</span>
+                            <span style="background:rgba(230,46,60,0.12); padding:10px; border-radius:6px; font-size:12px; color:var(--text-dark); border:1px solid rgba(230,46,60,0.3);">🧑 ${accessNote}</span>
+                            <span style="background:rgba(39,174,96,0.12); padding:10px; border-radius:6px; font-size:12px; color:var(--text-dark); border:1px solid rgba(39,174,96,0.3);">🛒️ ${amenities}</span>
+                        </div>
+                        <div style="margin-top:10px;">
+                            <a class="btn btn-secondary" href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener">Open in Maps</a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            content.innerHTML = `
+                <div class="modal-header">
+                    <img src="${monument.image}" alt="${monument.title}" loading="lazy">
+                    <div>
+                        <h2>${monument.title}</h2>
+                        <div class="modal-stat">
+                            <span class="modal-stat-label">📍 Location:</span>
+                            <span class="modal-stat-value">${monument.location}</span>
+                        </div>
+                        <div class="modal-stat">
+                            <span class="modal-stat-label">⏱️ Visit Time:</span>
+                            <span class="modal-stat-value">${monument.visitTime}</span>
+                        </div>
+                        <div class="modal-stat">
+                            <span class="modal-stat-label">🎫 Entry Fee:</span>
+                            <span class="modal-stat-value">${monument.entryFee}</span>
+                        </div>
+                        <div class="modal-stat">
+                            <span class="modal-stat-label">🌡️ Best Time:</span>
+                            <span class="modal-stat-value">${monument.bestTime}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>📖 History & Significance</h3>
+                    <p style="color: var(--text-light); line-height: 1.8;">${monument.history}</p>
+                </div>
+
+                <div class="modal-section">
+                    <h3>🎫 Virtual Tour - Detailed Steps</h3>
+                    <div class="tour-steps">
+                        ${stepsHtml}
+                    </div>
+                </div>
+
+                
+            `;
+
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeModal() {
+            document.getElementById('monumentModal').setAttribute('aria-hidden', 'true');
+        }
+
+        // Modal controls
+        document.getElementById('closeModal').addEventListener('click', closeModal);
+        document.getElementById('monumentModal').addEventListener('click', function (e) {
+            if (e.target === this) closeModal();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Initialize
+        renderMonuments();
+    </script>
+</body>
+</html>
